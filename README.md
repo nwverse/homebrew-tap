@@ -2,6 +2,30 @@
 
 Homebrew formulae for [nwverse](https://github.com/nwverse) projects.
 
+## Install Persona on macOS
+
+Choose either package or install both. The desktop app connects to a hub.
+The command-line tools can set up a new hub on an always-on Mac.
+
+```sh
+brew install --cask nwverse/tap/persona  # Persona.app, macOS 15 or later
+brew install nwverse/tap/personad        # Apple Silicon or Intel CLI
+personad version
+```
+
+For a **new** hub, start Docker Desktop or OrbStack for PostgreSQL, install
+the agent you want to use, then run `personad hub setup`. Follow the
+[setup guide](https://github.com/nwverse/persona/blob/main/docs/operations/getting-started.md)
+to pair your devices. Neither package starts a service during installation.
+
+- The app has its own updater. To request a Homebrew upgrade explicitly, run
+  `brew upgrade --cask --greedy nwverse/tap/persona`.
+- `brew upgrade nwverse/tap/personad` updates the CLI on your PATH. Use
+  Persona's hub update controls for an existing installation. Its login
+  services run a separate copy under `~/.persona/bin`.
+- Remove a package with `brew uninstall --cask nwverse/tap/persona` or
+  `brew uninstall nwverse/tap/personad`. Both leave the hub and its data intact.
+
 ## Install Disklessly
 
 ```sh
@@ -28,6 +52,10 @@ machines, and coding-agent sessions. See
 
 ## Verify a download
 
-Release assets and their checksums are on the
+For Persona, the [stable releases](https://github.com/nwverse/persona/releases)
+list SHA-256 digests for the universal DMG and the two compressed CLI archives.
+The formula checks the downloaded `.gz` before extraction.
+
+Disklessly release assets and their checksums are on the
 [Disklessly releases](https://github.com/nwverse/disklessly/releases) page
 (`SHA256SUMS`).
